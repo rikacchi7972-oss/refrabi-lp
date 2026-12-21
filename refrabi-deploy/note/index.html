@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Refra美 90日ビューティーノート</title>
+<meta name="description" content="Refra美 グループレッスン受講生専用の美容記録ノート">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#27392e">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Refra美ノート">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<!-- フォントのみ外部から読み込みます（入力内容は送信されません） -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+ * Refra美 90日ビューティーノート
+ * 配色・書体は公式LP（refrabi.netlify.app）の定義をそのまま継承
+ * ===================================================================== */
+:root{
+  color-scheme: light;
+  --ink:#2f3b35; --ink-soft:#5f6b65; --ink-faint:#8a968f;
+  --mint:#afcbbd; --mint-deep:#587568; --mint-deeper:#425a4f; --mint-pale:#e4eee8;
+  --green:#2d3a31; --green-2:#27392e; --green-3:#1f2a23;
+  --beige:#e7d8c5; --beige-deep:#c9b7a0;
+  --cream:#f7f1e8; --cream-2:#f2eadd; --paper:#fffdf9; --white:#fff;
+  --gold:#c7a86a; --gold-soft:#d8c494; --gold-ink:#8a6f3a;
+  --line:rgba(52,65,59,.16); --line-soft:rgba(52,65,59,.08);
+  --danger:#8f4f43;
+  --sh-sm:0 2px 10px rgba(52,65,59,.05);
+  --sh-md:0 14px 40px -14px rgba(52,65,59,.22);
+  --f-min:"Zen Old Mincho","Hiragino Mincho ProN","YuMincho","Yu Mincho",serif;
+  --f-body:"Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
+  --f-en:"Cormorant Garamond","Zen Old Mincho",serif;
+  --nav-h:72px;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:var(--f-body); font-size:17px; line-height:1.85; letter-spacing:.03em;
+  overflow-x:hidden; min-height:100vh; -webkit-tap-highlight-color:transparent;
+  overflow-wrap:anywhere; font-variant-numeric:lining-nums;
+}
+/* 紙の質感（LPと同じ粒子テクスチャ） */
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.5; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;letter-spacing:inherit}
+h1,h2,h3,p{margin:0}
+::selection{background:var(--mint);color:#fff}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* ---------- header ---------- */
+.top{
+  position:sticky; top:0; z-index:20;
+  background:rgba(251,247,239,.94); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line-soft);
+  padding-top:env(safe-area-inset-top,0px);
+}
+.top__in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:11px;padding:10px 20px}
+.top__logo{width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:var(--sh-sm)}
+.top__name{font-family:var(--f-min);font-weight:700;font-size:18px;letter-spacing:.08em;line-height:1.2}
+.top__name small{display:block;font-family:var(--f-en);font-weight:500;font-size:10.5px;letter-spacing:.26em;color:var(--gold-ink);margin-top:2px}
+
+/* ---------- layout ---------- */
+.app{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:22px 20px calc(var(--nav-h) + var(--safe-b) + 40px)}
+body.no-nav .app{padding-bottom:60px}
+.eyebrow{font-family:var(--f-en);font-weight:600;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-ink)}
+.kicker{display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:28px;height:1px;background:var(--gold)}
+.page-title{font-family:var(--f-min);font-weight:700;font-size:27px;line-height:1.5;letter-spacing:.04em;margin-top:8px}
+.lead{color:var(--ink-soft);font-size:16px;line-height:1.95;margin-top:10px}
+.sec-title{font-family:var(--f-min);font-weight:700;font-size:20px;letter-spacing:.05em;margin:38px 0 14px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sec-title small{font-family:var(--f-body);font-weight:500;font-size:14px;color:var(--ink-soft);letter-spacing:.02em}
+.mt-s{margin-top:14px}.mt-m{margin-top:24px}.mt-l{margin-top:40px}
+.center{text-align:center}
+.muted{color:var(--ink-soft)}
+.small{font-size:14.5px;line-height:1.8}
+
+/* ---------- cards ---------- */
+.card{background:#fff;border:1px solid var(--line-soft);border-radius:20px;box-shadow:var(--sh-sm);padding:20px}
+.card + .card{margin-top:14px}
+.card--cream{background:linear-gradient(180deg,#fbf7ef 0%,#f5ecdd 100%);border-color:rgba(199,168,106,.25)}
+.card--mint{background:linear-gradient(180deg,var(--mint-pale) 0%,#eef5f0 100%);border-color:rgba(88,117,104,.14)}
+a.card{display:block;text-decoration:none;position:relative;padding-right:46px}
+a.card::after{content:"›";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-family:var(--f-en);font-size:30px;color:var(--gold);line-height:1}
+.card h3{font-family:var(--f-min);font-weight:700;font-size:19px;line-height:1.55}
+.card p{color:var(--ink-soft);font-size:15.5px;margin-top:4px}
+
+/* ---------- hero (deep green, like LP) ---------- */
+.hero{
+  position:relative;overflow:hidden;color:#fff;border-radius:24px;padding:26px 24px 24px;
+  background:radial-gradient(120% 120% at 85% -10%,#3f5249 0%,#2d3a31 50%,#1f2a23 100%);
+  box-shadow:0 22px 50px -24px rgba(31,42,35,.6);
+}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:190px;height:190px;border:1px solid rgba(216,196,148,.22);border-radius:50%}
+.hero .eyebrow{color:var(--gold-soft)}
+.hero__date{font-family:var(--f-min);font-weight:700;font-size:28px;letter-spacing:.06em;margin-top:6px;line-height:1.4}
+.hero__greet{color:rgba(255,255,255,.86);font-size:16px;margin-top:6px}
+.journey{margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14)}
+.journey__row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.journey__label{font-size:14.5px;color:rgba(255,255,255,.8)}
+.journey__num{font-family:var(--f-en);font-weight:600;font-size:34px;color:var(--gold-soft);line-height:1}
+.journey__num small{font-family:var(--f-body);font-size:14px;color:rgba(255,255,255,.8);margin-left:4px;font-weight:500}
+.bar{height:4px;border-radius:4px;background:rgba(255,255,255,.14);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-soft));border-radius:4px}
+
+/* ---------- day navigation ---------- */
+.daynav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.daynav button{min-height:48px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.7);font-size:15px;font-weight:500;cursor:pointer}
+.daynav button:disabled{opacity:.35}
+.backtoday{display:block;width:100%;margin-top:10px}
+
+/* ---------- care check cards ---------- */
+.hint-line{font-size:15px;color:var(--ink-soft);margin:-4px 0 14px}
+.care{
+  width:100%;display:flex;align-items:center;gap:16px;text-align:left;cursor:pointer;
+  background:#fff;border:1.5px solid var(--line-soft);border-radius:20px;box-shadow:var(--sh-sm);
+  padding:18px 16px 18px 20px;transition:background .2s,border-color .2s;
+}
+.care + .care{margin-top:12px}
+.care__body{flex:1;min-width:0}
+.care__no{font-family:var(--f-en);font-weight:600;font-size:15px;letter-spacing:.14em;color:var(--gold-ink)}
+.care__name{display:block;font-family:var(--f-min);font-weight:700;font-size:20px;line-height:1.5;margin-top:1px}
+.care__amount{display:inline-block;margin-top:6px;font-size:14.5px;font-weight:500;color:var(--mint-deeper);background:var(--mint-pale);border-radius:999px;padding:2px 12px}
+.care__points{display:block;font-size:14.5px;line-height:1.8;color:var(--ink-soft);margin-top:8px}
+.care__points b{display:block;color:var(--ink);font-weight:700;font-size:13.5px;letter-spacing:.06em}
+.check{
+  flex:none;width:62px;height:62px;border-radius:50%;
+  border:2px solid var(--beige-deep);background:var(--paper);
+  display:grid;place-items:center;transition:background .2s,border-color .2s;
+}
+.check svg{width:30px;height:30px;opacity:0;transition:opacity .2s}
+.care[aria-checked="true"]{background:#f4f8f5;border-color:rgba(88,117,104,.35)}
+.care[aria-checked="true"] .check{background:var(--green);border-color:var(--green);box-shadow:0 0 0 4px rgba(199,168,106,.28)}
+.care[aria-checked="true"] .check svg{opacity:1}
+.care__state{display:block;font-size:12.5px;text-align:center;margin-top:6px;color:var(--ink-soft);font-weight:500}
+.care__right{flex:none;display:flex;flex-direction:column;align-items:center}
+.care--past{opacity:.8}
+
+.message{
+  margin-top:18px;padding:18px 20px;border-radius:18px;text-align:center;
+  font-family:var(--f-min);font-size:17px;line-height:1.9;color:var(--mint-deeper);
+  background:linear-gradient(180deg,#fbf7ef 0%,#f5ecdd 100%);
+}
+.message b{font-family:var(--f-en);font-size:22px;color:var(--gold-ink);margin:0 2px}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:.5em;width:100%;
+  min-height:58px;padding:14px 24px;border-radius:999px;border:0;cursor:pointer;
+  font-family:var(--f-body);font-weight:700;font-size:17px;line-height:1.4;text-decoration:none;text-align:center;
+  transition:transform .15s ease,box-shadow .15s ease,background .15s;
+}
+.btn:active{transform:translateY(1px)}
+.btn + .btn{margin-top:12px}
+.btn--primary{background:var(--mint-deeper);color:#fff;box-shadow:0 16px 34px -16px rgba(66,90,79,.6)}
+.btn--gold{background:var(--gold);color:#20352b;box-shadow:0 16px 34px -18px rgba(0,0,0,.45)}
+.btn--ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn--danger{background:#fff;color:var(--danger);border:1px solid rgba(143,79,67,.35)}
+.btn--text{background:none;color:var(--mint-deeper);min-height:50px;font-weight:500;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(88,117,104,.4)}
+.btn--sm{min-height:48px;font-size:15.5px;padding:10px 18px;width:auto;display:inline-flex}
+.btn .plus{font-family:var(--f-en);font-size:24px;line-height:1;font-weight:500}
+
+/* ---------- forms ---------- */
+.field{margin-top:28px}
+.field:first-child{margin-top:0}
+.field__label{display:block;font-family:var(--f-min);font-weight:700;font-size:18px;line-height:1.6;letter-spacing:.04em}
+.field__hint{display:block;font-size:14.5px;line-height:1.75;color:var(--ink-soft);margin-top:4px}
+.input,.textarea{
+  display:block;width:100%;margin-top:10px;
+  font-family:var(--f-body);font-size:17px;line-height:1.8;color:var(--ink);letter-spacing:.02em;
+  background:#fffefb;border:1.5px solid #ddd2c1;border-radius:14px;padding:13px 15px;
+  -webkit-appearance:none;appearance:none;transition:border-color .15s,box-shadow .15s;
+}
+.input{min-height:56px}
+.textarea{min-height:120px;resize:none;overflow:hidden}
+.input:focus,.textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(199,168,106,.2);background:#fff}
+.input::placeholder,.textarea::placeholder{color:#a3aaa5}
+input[type=date].input{max-width:100%;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:15px;cursor:pointer}
+.autosave-note{display:flex;align-items:center;gap:8px;justify-content:center;font-size:14px;color:var(--ink-soft);margin-top:22px}
+.autosave-note::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mint-deep)}
+
+/* ---------- saved indicator ---------- */
+.saved{
+  position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 68px);z-index:60;
+  transform:translate(-50%,-10px);opacity:0;pointer-events:none;
+  background:var(--green);color:#fff;border-radius:999px;padding:10px 22px 10px 18px;
+  font-size:15.5px;font-weight:500;box-shadow:var(--sh-md);display:flex;align-items:center;gap:8px;white-space:nowrap;
+  transition:opacity .25s,transform .25s;
+}
+.saved.on{opacity:1;transform:translate(-50%,0)}
+.saved svg{width:18px;height:18px;color:var(--gold-soft)}
+
+/* ---------- bottom nav ---------- */
+.nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;
+  background:rgba(255,253,249,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);padding-bottom:var(--safe-b);
+}
+.nav__in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.nav a{
+  position:relative;min-height:var(--nav-h);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  text-decoration:none;color:var(--ink-soft);font-size:13px;font-weight:500;letter-spacing:.02em;
+}
+.nav svg{width:26px;height:26px}
+.nav a[aria-current="page"]{color:var(--green-2);font-weight:700}
+.nav a[aria-current="page"]::before{content:"";position:absolute;top:0;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:var(--gold)}
+body.no-nav .nav,body.typing .nav{display:none}
+
+/* ---------- list menu ---------- */
+.list{background:#fff;border:1px solid var(--line-soft);border-radius:20px;box-shadow:var(--sh-sm);overflow:hidden}
+.list a{display:flex;align-items:center;gap:14px;padding:17px 18px;min-height:72px;text-decoration:none;border-top:1px solid var(--line-soft)}
+.list a:first-child{border-top:0}
+.list__main{flex:1;min-width:0}
+.list__title{display:block;font-weight:700;font-size:17px;line-height:1.5}
+.list__sub{display:block;font-size:14px;color:var(--ink-soft);line-height:1.6;margin-top:2px}
+.list__chev{font-family:var(--f-en);font-size:28px;color:var(--gold);line-height:1}
+.list__num{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-en);font-weight:600;font-size:19px;color:var(--gold-ink);border:1px solid rgba(199,168,106,.5);background:#fbf7ef}
+.tag{flex:none;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 11px;white-space:nowrap}
+.tag--done{background:var(--mint-pale);color:var(--mint-deeper)}
+.tag--todo{background:var(--cream);color:var(--ink-soft)}
+
+/* ---------- goal read view ---------- */
+.quote{
+  margin-top:18px;padding:26px 22px;border-radius:22px;text-align:center;background:#fff;box-shadow:var(--sh-md);
+  font-family:var(--f-min);font-weight:700;font-size:21px;line-height:1.9;color:var(--mint-deeper);position:relative;
+}
+.quote::before{content:"“";position:absolute;left:14px;top:-6px;font-family:var(--f-en);font-size:64px;color:var(--gold);line-height:1;opacity:.7}
+.quote--empty{font-size:16px;font-weight:500;color:var(--ink-faint);font-family:var(--f-body)}
+.qa{padding:18px 0;border-top:1px solid var(--line-soft)}
+.qa:first-child{border-top:0;padding-top:4px}
+.qa__q{font-size:14.5px;font-weight:700;color:var(--gold-ink);letter-spacing:.06em}
+.qa__a{font-size:17px;line-height:1.9;margin-top:4px;white-space:pre-wrap}
+.qa__a--empty{color:var(--ink-faint);font-size:15.5px}
+
+/* ---------- my care list ---------- */
+.mycare{display:block;text-decoration:none;background:#fff;border:1px solid var(--line-soft);border-radius:20px;box-shadow:var(--sh-sm);padding:18px 20px;position:relative}
+.mycare + .mycare{margin-top:12px}
+.mycare__edit{position:absolute;right:16px;top:16px;font-size:13.5px;font-weight:700;color:var(--mint-deeper);border:1px solid var(--line);border-radius:999px;padding:5px 13px;background:#fff}
+.mycare .care__name{padding-right:70px}
+.empty{text-align:center;padding:34px 22px;border:1.5px dashed rgba(199,168,106,.55);border-radius:22px;background:rgba(251,247,239,.7)}
+.empty h3{font-family:var(--f-min);font-size:19px;line-height:1.6}
+.empty p{color:var(--ink-soft);font-size:15.5px;margin-top:8px}
+
+/* ---------- setup / onboarding ---------- */
+.welcome{text-align:center;padding-top:16px}
+.welcome__logo{width:118px;height:118px;margin:0 auto;border-radius:50%;background:#fff;box-shadow:var(--sh-md)}
+.welcome__title{font-family:var(--f-min);font-weight:700;font-size:28px;line-height:1.55;letter-spacing:.06em;margin-top:22px}
+.welcome__en{font-family:var(--f-en);font-style:italic;font-size:17px;color:var(--gold-ink);letter-spacing:.08em;margin-top:4px}
+.welcome__lead{font-family:var(--f-min);font-size:17px;line-height:2.15;color:var(--ink-soft);margin-top:20px}
+.promise{list-style:none;padding:0;margin:26px 0 0;text-align:left}
+.promise li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line-soft);font-size:16px}
+.promise li:first-child{border-top:0}
+.promise li::before{content:"";flex:none;width:9px;height:9px;margin-top:10px;border-radius:50%;background:var(--gold)}
+.steps{display:flex;align-items:center;gap:12px;font-size:14.5px;color:var(--ink-soft)}
+.steps .bar{flex:1;background:var(--cream-2);margin-top:0;height:5px}
+.q-title{font-family:var(--f-min);font-weight:700;font-size:24px;line-height:1.65;letter-spacing:.04em;margin-top:26px}
+.setup-actions{margin-top:30px}
+.setup-sub{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
+.setup-sub .btn{width:auto}
+
+/* ---------- calendar ---------- */
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cal-head h3{font-family:var(--f-min);font-size:20px}
+.cal-head button{width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:#fff;font-family:var(--f-en);font-size:26px;cursor:pointer;line-height:1}
+.cal-head button:disabled{opacity:.3}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:14px}
+.cal__wd{text-align:center;font-size:13px;color:var(--ink-soft);padding-bottom:4px}
+.cal__d{
+  aspect-ratio:1/1.08;border:0;border-radius:12px;background:transparent;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:6px;font-size:15.5px;position:relative;min-width:0;
+}
+.cal__d.is-start{box-shadow:inset 0 0 0 1px var(--gold)}
+.cal__d.is-today{background:var(--cream);font-weight:700}
+.cal__d.is-sel{background:var(--green);color:#fff}
+.cal__d.is-future{color:#c3c7c2;cursor:default}
+.cal__marks{display:flex;gap:3px;align-items:center;height:10px;margin-top:3px}
+.cal__dot{width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.cal__d.is-sel .cal__dot{background:var(--gold-soft)}
+.cal__note{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--mint-deep)}
+.cal__d.is-sel .cal__note{border-color:#fff}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--ink-soft);margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#fff;border:1px solid var(--line-soft);border-radius:18px;padding:16px;text-align:center;box-shadow:var(--sh-sm)}
+.stat b{display:block;font-family:var(--f-en);font-weight:600;font-size:36px;color:var(--gold-ink);line-height:1.1}
+.stat span{font-size:14px;color:var(--ink-soft)}
+.done-list{list-style:none;padding:0;margin:10px 0 0}
+.done-list li{padding:8px 0;border-top:1px solid var(--line-soft);font-size:16px;display:flex;gap:10px}
+.done-list li:first-child{border-top:0}
+.done-list .no{font-family:var(--f-en);font-weight:600;color:var(--gold-ink);letter-spacing:.08em}
+
+/* ---------- share / backup ---------- */
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick button{min-height:56px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-size:15px;font-weight:500;padding:8px 10px;cursor:pointer;line-height:1.45}
+.pick button[aria-pressed="true"]{border-color:var(--green);background:var(--green);color:#fff;font-weight:700}
+.pick button.wide{grid-column:1/-1}
+.preview{min-height:240px;max-height:360px;overflow:auto;font-size:15px;line-height:1.75;background:#fbf8f2;white-space:pre-wrap}
+.steps-box{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps-box li{counter-increment:s;display:flex;gap:12px;padding:8px 0;font-size:16px}
+.steps-box li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--green);color:var(--gold-soft);display:grid;place-items:center;font-family:var(--f-en);font-weight:600;font-size:16px;margin-top:2px}
+details.more{margin-top:18px;border-top:1px solid var(--line-soft);padding-top:8px}
+details.more summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:500;color:var(--mint-deeper);font-size:15.5px}
+.notice{padding:16px 18px;border-radius:16px;background:#fbf3e3;border:1px solid rgba(199,168,106,.45);font-size:15px;line-height:1.85}
+.notice b{color:var(--gold-ink)}
+.notice .btn{margin-top:12px}
+.backrow{margin-bottom:6px}
+.backrow a{display:inline-flex;align-items:center;gap:6px;min-height:46px;text-decoration:none;color:var(--mint-deeper);font-weight:500;font-size:15.5px}
+.backrow a::before{content:"‹";font-family:var(--f-en);font-size:28px;line-height:1;color:var(--gold)}
+.note-card .date{font-family:var(--f-min);font-weight:700;font-size:17px}
+.note-card dl{margin:8px 0 0}
+.note-card dt{font-size:13.5px;font-weight:700;color:var(--gold-ink);margin-top:8px}
+.note-card dd{margin:0;font-size:15.5px;color:var(--ink);white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:#fff;padding:3px}
+.seg button{border:0;background:none;border-radius:999px;min-height:40px;padding:4px 14px;font-size:14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--cream-2);font-weight:700}
+.prose p{margin-top:12px;font-size:16px;line-height:1.95}
+.prose h3{font-family:var(--f-min);font-size:18px;margin-top:26px}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(31,42,35,.48);display:flex;align-items:flex-end;justify-content:center;padding:16px;padding-bottom:calc(16px + var(--safe-b))}
+@media(min-height:640px){.modal{align-items:center}}
+.modal__box{width:100%;max-width:440px;background:var(--paper);border-radius:24px;padding:26px 22px 20px;box-shadow:0 30px 80px -20px rgba(0,0,0,.45)}
+.modal__box h2{font-family:var(--f-min);font-size:20px;line-height:1.6}
+.modal__box p{color:var(--ink-soft);font-size:16px;margin-top:10px;line-height:1.85}
+.modal__btns{margin-top:22px}
+
+/* 文節で改行（対応ブラウザのみ） */
+.page-title,.q-title,.welcome__title,.welcome__lead,.message,.btn,.card h3,.empty h3,.modal__box h2{word-break:auto-phrase}
+@media (max-width:360px){
+  body{letter-spacing:.01em}
+  .app{padding-left:16px;padding-right:16px}
+  .welcome__lead{font-size:15.5px}
+  .btn{font-size:16px;padding-left:16px;padding-right:16px}
+  .page-title{font-size:24px}
+  .q-title{font-size:21px}
+  .care{gap:10px;padding-left:16px}
+  .check{width:54px;height:54px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top__in">
+    <img class="top__logo" src="logo-160.png" alt="" width="38" height="38">
+    <div class="top__name">Refra美<small>90 DAYS BEAUTY NOTE</small></div>
+  </div>
+</header>
+
+<main class="app" id="app" tabindex="-1"></main>
+
+<div class="saved" id="saved" role="status" aria-live="polite">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+  <span id="savedText">保存しました</span>
+</div>
+
+<nav class="nav" aria-label="メインメニュー">
+  <div class="nav__in">
+    <a href="#today" data-tab="today">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.7 2.7L16.2 9.5"/></svg>
+      今日のケア</a>
+    <a href="#goal" data-tab="goal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.3 5.3 5.7.5-4.3 3.8 1.3 5.6L12 15.8l-5 2.9 1.3-5.6L4 9.3l5.7-.5z"/></svg>
+      私の目標</a>
+    <a href="#care" data-tab="care">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.6" cy="6.5" r="1.3"/><circle cx="4.6" cy="12" r="1.3"/><circle cx="4.6" cy="17.5" r="1.3"/></svg>
+      マイケア</a>
+    <a href="#records" data-tab="records">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.6 3.5 5v13c3.5-.4 6.5 0 8.5 1.5 2-1.5 5-1.9 8.5-1.5V5C17 4.6 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg>
+      記録</a>
+  </div>
+</nav>
+
+<script>
+'use strict';
+/* =====================================================================
+ * 設定
+ * 公式LINEのURL（例: https://lin.ee/xxxxxxx）を入れると、
+ * コピー後に「公式LINEを開く」ボタンが表示されます。空なら非表示。
+ * ===================================================================== */
+const LINE_URL = '';
+
+/* ---------- utilities ---------- */
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const keyOf = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const todayKey = () => keyOf(new Date());
+const isKey = k => /^\d{4}-\d{2}-\d{2}$/.test(k || '');
+const parseKey = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+const addDays = (k, n) => { const d = parseKey(k); d.setDate(d.getDate() + n); return keyOf(d); };
+const diffDays = (a, b) => Math.round((parseKey(b) - parseKey(a)) / 864e5);
+const WD = '日月火水木金土';
+const fmt = (k, year = false) => {
+  if (!isKey(k)) return '';
+  const d = parseKey(k);
+  return `${year ? d.getFullYear() + '年' : ''}${d.getMonth() + 1}月${d.getDate()}日（${WD[d.getDay()]}）`;
+};
+const filled = s => typeof s === 'string' && s.trim() !== '';
+const uid = () => 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const inLine = /\bLine\//i.test(navigator.userAgent);
+
+/* ---------- field definitions ---------- */
+const PROFILE = [
+  {k:'nickname', label:'ニックネーム', q:'あなたのことを、なんとお呼びしましょうか。', type:'text', ph:'例）りか', hint:'このノートの中でお呼びするお名前です。'},
+  {k:'startDate', label:'記録開始日', q:'記録を始める日を教えてください。', type:'date', hint:'ここから90日を数えます。あとから変更もできます。'},
+  {k:'concerns', label:'現在のお顔のお悩み', q:'いま、お顔について気になっていることは？', ph:'例）ほうれい線が深くなってきた／フェイスラインがぼやけてきた／口角が下がって疲れて見える'},
+  {k:'goal', label:'3ヶ月後、なっていたい私', q:'3ヶ月後、どのようになっていたいですか。', ph:'例）写真に写る自分の笑顔を、好きになっていたい'},
+  {k:'why', label:'なぜ、そうなりたいのか', q:'なぜ、そうなりたいのですか。', ph:'例）娘の結婚式で、自信をもって笑顔でいたいから'},
+  {k:'life', label:'その変化で送りたい毎日', q:'その変化によって、どんな毎日を送りたいですか。', ph:'例）人と会うのが楽しみになり、鏡を見るのが嬉しくなる毎日'},
+  {k:'time', label:'セルフケアに使えそうな時間', q:'セルフケアに使えそうな時間は、いつ頃ですか。', ph:'例）朝の身支度の5分と、夜のお風呂上がり', hint:'下のことばをタップすると入力できます。', chips:['朝の身支度の時間','家事の合間','通勤・移動中','お風呂の中','お風呂上がり','寝る前の5分']},
+  {k:'worries', label:'レッスンへの不安や質問', q:'レッスンについて、不安なことや聞いてみたいことはありますか。', ph:'例）続けられるか心配です／顔が筋肉痛になることはありますか'},
+];
+const CONSULT = [
+  {k:'date', label:'実施日', type:'date'},
+  {k:'advice', label:'講師からのアドバイス', ph:'言われたことを、思い出せる範囲で'},
+  {k:'focus', label:'重点的に取り組むケア', ph:'例）001 舌回し、003 首のストレッチ'},
+  {k:'notice', label:'自分が気づいたこと', ph:'コンサルを受けて感じたこと、発見したこと'},
+  {k:'next', label:'次回までに意識すること', ph:'例）姿勢を意識して、口角を上げて話す'},
+];
+const DAILY = [
+  {k:'face', label:'今日のお顔の変化', hint:'鏡を見て気づいたこと。むくみ、表情、肌の調子など。', ph:'例）朝のむくみが少なかった'},
+  {k:'insight', label:'セルフケアを通じた気づき', ph:'例）舌回しの左側がやりにくいと気づいた'},
+  {k:'happy', label:'嬉しかったこと', ph:'例）友人に「表情が明るくなったね」と言われた'},
+];
+const MONTHLY = [
+  {k:'changes', label:'この1ヶ月で感じた変化', hint:'お顔、表情、気持ち、生活。小さなことで大丈夫です。'},
+  {k:'good', label:'続けられたこと・工夫したこと'},
+  {k:'hard', label:'難しかったこと・迷ったこと'},
+  {k:'next', label:'次の1ヶ月で大切にしたいこと'},
+];
+const MONTHLY3_NEXT = 'これからも続けていきたいこと';
+const FINAL = [
+  {k:'compare', label:'3ヶ月前の自分と比べて、変わったこと', hint:'上の「3ヶ月前のあなた」を読み返してから書いてみましょう。'},
+  {k:'best', label:'いちばん嬉しかった変化'},
+  {k:'keep', label:'これからも続けたいケア・習慣'},
+  {k:'message', label:'3ヶ月がんばった自分へのメッセージ'},
+];
+
+/* ---------- state ---------- */
+const STORE_KEY = 'refrabi-beauty-note';
+function blank() {
+  return {
+    v: 1, onboarded: false,
+    profile: {nickname:'', startDate: todayKey(), concerns:'', goal:'', why:'', life:'', time:'', worries:''},
+    cares: [], log: {}, daily: {},
+    monthly: {m1:{}, m2:{}, m3:{}}, final: {},
+    consult: [{}, {}, {}],
+    meta: {lastBackup: null, created: new Date().toISOString()},
+  };
+}
+const isObj = o => o && typeof o === 'object' && !Array.isArray(o);
+function normalize(raw) {
+  const b = blank();
+  if (!isObj(raw)) return b;
+  const s = b;
+  s.onboarded = !!raw.onboarded;
+  if (isObj(raw.profile)) for (const f of PROFILE) if (typeof raw.profile[f.k] === 'string') s.profile[f.k] = raw.profile[f.k];
+  if (Array.isArray(raw.cares)) s.cares = raw.cares.filter(isObj).map(c => ({
+    id: String(c.id || uid()), no: String(c.no ?? ''), name: String(c.name ?? ''), amount: String(c.amount ?? ''), points: String(c.points ?? ''),
+  }));
+  if (isObj(raw.log)) for (const [k, v] of Object.entries(raw.log)) if (isKey(k) && isObj(v)) s.log[k] = v;
+  if (isObj(raw.daily)) for (const [k, v] of Object.entries(raw.daily)) if (isKey(k) && isObj(v)) s.daily[k] = v;
+  if (isObj(raw.monthly)) for (const m of ['m1','m2','m3']) if (isObj(raw.monthly[m])) s.monthly[m] = raw.monthly[m];
+  if (isObj(raw.final)) s.final = raw.final;
+  if (Array.isArray(raw.consult)) for (let i = 0; i < 3; i++) if (isObj(raw.consult[i])) s.consult[i] = raw.consult[i];
+  if (isObj(raw.meta)) Object.assign(s.meta, raw.meta);
+  return s;
+}
+function load() {
+  try { return normalize(JSON.parse(localStorage.getItem(STORE_KEY))); }
+  catch (e) { return blank(); }
+}
+let state = load();
+let storageOK = true;
+try { localStorage.setItem('__t', '1'); localStorage.removeItem('__t'); } catch (e) { storageOK = false; }
+
+function persist() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    if (navigator.storage && navigator.storage.persist && !persist.asked) { persist.asked = true; navigator.storage.persist().catch(() => {}); }
+    return true;
+  } catch (e) {
+    ask({title:'保存できませんでした', body:'お使いのブラウザの設定（プライベートブラウズなど）により、記録を保存できない状態です。通常のSafariやChromeで開き直してください。', ok:'閉じる', cancel:null});
+    return false;
+  }
+}
+let saveTimer = null;
+function saveSoon() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => { saveTimer = null; if (persist()) flash('保存しました'); }, 500);
+}
+function saveNow(msg = '保存しました') { clearTimeout(saveTimer); saveTimer = null; if (persist() && msg) flash(msg); }
+function flushSave() { if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; persist(); } }
+addEventListener('pagehide', flushSave);
+document.addEventListener('visibilitychange', () => { if (document.hidden) flushSave(); });
+
+let flashTimer;
+function flash(text) {
+  const el = $('#saved'); $('#savedText').textContent = text;
+  el.classList.add('on'); clearTimeout(flashTimer);
+  flashTimer = setTimeout(() => el.classList.remove('on'), 1800);
+}
+
+/* path helpers: "profile.goal" / "consult.0.advice" / "daily.2026-12-21.face" */
+function getPath(path) { return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), state); }
+function setPath(path, val) {
+  const ks = path.split('.'); let o = state;
+  for (let i = 0; i < ks.length - 1; i++) { if (!isObj(o[ks[i]]) && !Array.isArray(o[ks[i]])) o[ks[i]] = {}; o = o[ks[i]]; }
+  o[ks[ks.length - 1]] = val;
+  if (ks[0] === 'daily') { // 空のノートは残さない
+    const d = state.daily[ks[1]];
+    if (d && !DAILY.some(f => filled(d[f.k]))) delete state.daily[ks[1]];
+    else if (d) d.t = Date.now();
+  }
+}
+
+/* ---------- derived ---------- */
+const careNoNum = c => { const n = parseInt(c.no, 10); return isNaN(n) ? 9999 : n; };
+const sortedCares = () => [...state.cares].sort((a, b) => careNoNum(a) - careNoNum(b) || a.name.localeCompare(b.name, 'ja'));
+const careHasContent = c => filled(c.name) || filled(c.amount) || filled(c.points);
+const nextNo = () => pad3(state.cares.reduce((m, c) => Math.max(m, isNaN(parseInt(c.no, 10)) ? 0 : parseInt(c.no, 10)), 0) + 1);
+function pad3(n) { return String(n).padStart(3, '0'); }
+const dayNum = k => isKey(state.profile.startDate) ? diffDays(state.profile.startDate, k) + 1 : null;
+const doneDays = () => Object.keys(state.log).filter(k => Object.keys(state.log[k] || {}).length > 0).sort();
+const doneTotal = () => Object.values(state.log).reduce((n, d) => n + Object.keys(d || {}).length, 0);
+const nameSan = () => filled(state.profile.nickname) ? `${esc(state.profile.nickname.trim())}さん` : '';
+const anyFilled = (obj, fields) => !!obj && fields.some(f => filled(obj[f.k]));
+function monthRange(i) { // i = 1..3
+  const s = state.profile.startDate; if (!isKey(s)) return '';
+  return `${fmt(addDays(s, (i - 1) * 30))}〜${fmt(addDays(s, i * 30 - 1))}`;
+}
+function daysInRange(i) {
+  const s = state.profile.startDate; if (!isKey(s)) return 0;
+  const a = addDays(s, (i - 1) * 30), b = addDays(s, i * 30 - 1);
+  return doneDays().filter(k => k >= a && k <= b).length;
+}
+
+/* ---------- view helpers ---------- */
+function field(f, path, opts = {}) {
+  const val = getPath(path) ?? '';
+  const id = 'f_' + path.replace(/[^a-z0-9]/gi, '_');
+  let input;
+  if (f.type === 'text') input = `<input class="input" id="${id}" type="text" data-bind="${path}" value="${esc(val)}" placeholder="${esc(f.ph || '')}" autocomplete="off" enterkeyhint="done">`;
+  else if (f.type === 'date') input = `<input class="input" id="${id}" type="date" data-bind="${path}" value="${esc(val)}">`;
+  else input = `<textarea class="textarea" id="${id}" data-bind="${path}" rows="4" placeholder="${esc(f.ph || '')}">${esc(val)}</textarea>`;
+  const chips = f.chips ? `<div class="chips">${f.chips.map(c => `<button type="button" class="chip" data-act="chip" data-target="${id}" data-text="${esc(c)}">＋ ${esc(c)}</button>`).join('')}</div>` : '';
+  const label = opts.label ?? f.label;
+  return `<div class="field">
+    <label class="field__label" for="${id}">${esc(label)}</label>
+    ${f.hint ? `<span class="field__hint">${esc(f.hint)}</span>` : ''}
+    ${input}${chips}
+  </div>`;
+}
+const autosaveNote = () => `<p class="autosave-note">入力した内容は自動で保存されます</p>`;
+const back = (href, label) => `<div class="backrow"><a href="#${href}">${esc(label)}</a></div>`;
+const head = (eyebrow, title, lead) => `<p class="eyebrow kicker">${eyebrow}</p><h1 class="page-title">${title}</h1>${lead ? `<p class="lead">${lead}</p>` : ''}`;
+const checkSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="#f1e3bf" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+function lineBanner() {
+  if (!inLine) return '';
+  return `<div class="notice mt-m"><b>LINEの中で開いています。</b><br>記録を大切に残すため、SafariやChromeなど、いつものブラウザで開いてお使いいただくのがおすすめです。<br><span class="small muted">※ LINEの中で書いた記録は、ブラウザ側には引き継がれません。始める前に切り替えてください。</span>
+    <button class="btn btn--ghost" data-act="openExternal">いつものブラウザで開く</button></div>`;
+}
+
+/* =====================================================================
+ * VIEWS
+ * ===================================================================== */
+function viewWelcome() {
+  return `<section class="welcome">
+    <img class="welcome__logo" src="logo-160.png" alt="Refra美" width="118" height="118">
+    <h1 class="welcome__title">90日<br>ビューティーノート</h1>
+    <p class="welcome__en">for your next 90 days</p>
+    <p class="welcome__lead">3ヶ月後の、なりたいわたしへ。<br>毎日のセルフケアと小さな変化を、<br>このノートに残していきましょう。</p>
+  </section>
+  <ul class="promise card mt-l">
+    <li>ログインや会員登録は必要ありません。</li>
+    <li>書いた内容は、このスマホの中だけに保存されます。</li>
+    <li>入力はすべて自動で保存。いつでも書き直せます。</li>
+  </ul>
+  ${lineBanner()}
+  <div class="mt-l">
+    <a class="btn btn--primary" href="#setup/1">ノートをはじめる</a>
+    <a class="btn btn--text" href="#records/backup">以前の記録（バックアップ）を戻す</a>
+  </div>`;
+}
+
+function viewSetup(step) {
+  const total = PROFILE.length;
+  if (step === 'done') {
+    state.onboarded = true; saveNow(null);
+    return `<section class="welcome">
+      <img class="welcome__logo" src="logo-160.png" alt="" width="118" height="118">
+      <h1 class="welcome__title">${nameSan() ? nameSan() + '、<br>' : ''}ようこそ。</h1>
+      <p class="welcome__lead">目標を書いてくださり、<br>ありがとうございます。<br>ここから90日、<br>一緒に歩んでいきましょう。</p>
+    </section>
+    <div class="card card--cream mt-l">
+      <h3>次は「マイケア」の登録です</h3>
+      <p>講師から届いた、あなた専用のセルフケアを登録すると、毎日のチェックリストになります。</p>
+    </div>
+    <div class="mt-m">
+      <a class="btn btn--primary" href="#care/new">マイケアを登録する</a>
+      <a class="btn btn--ghost" href="#today">あとで登録する</a>
+    </div>`;
+  }
+  const i = Math.min(Math.max(parseInt(step, 10) || 1, 1), total);
+  const f = PROFILE[i - 1];
+  const nextHref = i < total ? `#setup/${i + 1}` : '#setup/done';
+  return `<div class="steps"><span>${i} / ${total}</span><div class="bar"><i style="width:${i / total * 100}%"></i></div></div>
+    <p class="eyebrow kicker mt-m">MY GOAL</p>
+    <h1 class="q-title">${esc(f.q)}</h1>
+    <div class="mt-m">${field(f, 'profile.' + f.k, {label: f.label})}</div>
+    <div class="setup-actions">
+      <a class="btn btn--primary" href="${nextHref}">${i < total ? '次へ' : '目標の入力を終える'}</a>
+      <div class="setup-sub">
+        ${i > 1 ? `<a class="btn btn--text" href="#setup/${i - 1}">‹ 戻る</a>` : '<span></span>'}
+        ${f.type === 'date' || i === total ? '' : `<a class="btn btn--text" href="${nextHref}">あとで書く</a>`}
+      </div>
+    </div>
+    ${autosaveNote()}`;
+}
+
+function viewToday(dateKey) {
+  const tk = todayKey();
+  if (!isKey(dateKey) || dateKey > tk) dateKey = tk;
+  const isToday = dateKey === tk;
+  const cares = sortedCares().filter(careHasContent);
+  const done = state.log[dateKey] || {};
+  const doneCount = cares.filter(c => done[c.id]).length;
+  const orphans = Object.entries(done).filter(([id]) => !cares.some(c => c.id === id));
+  const n = dayNum(dateKey);
+  const h = new Date().getHours();
+  const greet = h < 10 ? 'おはようございます' : h < 17 ? 'こんにちは' : 'こんばんは';
+
+  let journey = '';
+  if (n !== null) {
+    if (n < 1) journey = `<div class="journey__row"><span class="journey__label">90日ノートのはじまりまで</span><span class="journey__num">${1 - n}<small>日</small></span></div>`;
+    else journey = `<div class="journey__row"><span class="journey__label">${n > 90 ? '90日を歩みきりました' : '90日ノート'}</span><span class="journey__num">${n}<small>日目</small></span></div>
+      <div class="bar" aria-hidden="true"><i style="width:${Math.min(n, 90) / 90 * 100}%"></i></div>`;
+  }
+
+  const hero = `<section class="hero">
+    <p class="eyebrow">${isToday ? 'Today' : 'Past record'}</p>
+    <p class="hero__date">${fmt(dateKey)}</p>
+    <p class="hero__greet">${isToday ? `${greet}${nameSan() ? '、' + nameSan() : ''}。` : 'この日の記録を見ています。あとから記録をつけることもできます。'}</p>
+    ${journey ? `<div class="journey">${journey}</div>` : ''}
+  </section>
+  <div class="daynav">
+    <button data-act="day" data-to="${addDays(dateKey, -1)}">‹ 前の日</button>
+    <button data-act="day" data-to="${addDays(dateKey, 1)}" ${isToday ? 'disabled' : ''}>次の日 ›</button>
+  </div>
+  ${isToday ? '' : `<a class="btn btn--ghost backtoday" href="#today">今日に戻る</a>`}`;
+
+  let list;
+  if (!cares.length) {
+    list = `<div class="empty">
+      <h3>まだマイケアが登録されていません</h3>
+      <p>講師から届いた、あなた専用のケアを登録すると、ここに毎日のチェックリストが表示されます。</p>
+      <a class="btn btn--primary mt-m" href="#care/new"><span class="plus">+</span> マイケアを登録する</a>
+    </div>`;
+  } else {
+    list = `<p class="hint-line">できたケアを、タップして記録しましょう。</p>` + cares.map(c => {
+      const on = !!done[c.id];
+      return `<button class="care" role="checkbox" aria-checked="${on}" data-act="toggle" data-id="${esc(c.id)}" data-date="${dateKey}">
+        <span class="care__body">
+          ${filled(c.no) ? `<span class="care__no">No.${esc(c.no)}</span>` : ''}
+          <span class="care__name">${esc(c.name || '（名称未入力）')}</span>
+          ${filled(c.amount) ? `<span class="care__amount">${esc(c.amount)}</span>` : ''}
+          ${filled(c.points) ? `<span class="care__points"><b>意識するポイント</b>${esc(c.points)}</span>` : ''}
+        </span>
+        <span class="care__right"><span class="check">${checkSvg}</span><span class="care__state">${on ? 'できた' : ''}</span></span>
+      </button>`;
+    }).join('');
+    if (orphans.length) list += `<p class="small muted mt-m">この日は、現在は登録されていないケアも記録されています：${orphans.map(([, v]) => esc((v.no ? v.no + ' ' : '') + (v.name || ''))).join('、')}</p>`;
+    let msg;
+    if (doneCount === 0) msg = isToday ? 'できるものから、ひとつずつ。<br>ご自分のペースで大丈夫です。' : '思い出したら、あとから記録をつけられます。';
+    else if (doneCount < cares.length) msg = `<b>${doneCount}</b>つのケアができました。<br>その積み重ねが、<br>きっと変化につながります。`;
+    else msg = `${isToday ? '今日' : 'この日'}のケア、すべてできました。<br>おつかれさまでした。`;
+    list += `<div class="message" aria-live="polite">${msg}</div>`;
+  }
+
+  const note = state.daily[dateKey];
+  const snippet = note ? DAILY.map(f => note[f.k]).filter(filled)[0] : '';
+  const noteCard = `<a class="card card--cream mt-m" href="#records/daily/${dateKey}">
+    <p class="eyebrow">Note</p>
+    <h3>${isToday ? '今日' : 'この日'}のひとことノート</h3>
+    <p>${snippet ? esc(snippet.length > 60 ? snippet.slice(0, 60) + '…' : snippet) : 'お顔の変化や気づき、嬉しかったことを、ひとことだけでも。'}</p>
+  </a>`;
+
+  let prompt = '';
+  if (isToday && n !== null) {
+    if (n >= 88 && !anyFilled(state.final, FINAL)) prompt = ['records/final', '3ヶ月間の最終振り返り', 'ここまで歩んできたご自分を、ゆっくり振り返ってみませんか。'];
+    else if (n >= 88 && !anyFilled(state.monthly.m3, MONTHLY)) prompt = ['records/monthly/3', '3ヶ月目の振り返り', 'この1ヶ月の変化を書き留めておきましょう。'];
+    else if (n >= 60 && n < 88 && !anyFilled(state.monthly.m2, MONTHLY)) prompt = ['records/monthly/2', '2ヶ月目の振り返り', 'ここまでの変化を書き留めておきましょう。'];
+    else if (n >= 30 && n < 60 && !anyFilled(state.monthly.m1, MONTHLY)) prompt = ['records/monthly/1', '1ヶ月目の振り返り', '最初の1ヶ月、おつかれさまでした。感じた変化を残しておきましょう。'];
+    prompt = prompt ? `<a class="card card--mint mt-m" href="#${prompt[0]}"><p class="eyebrow">Reflection</p><h3>${prompt[1]}</h3><p>${prompt[2]}</p></a>` : '';
+  }
+
+  const days = doneDays().length;
+  return `${hero}
+    <h2 class="sec-title">${isToday ? '今日' : 'この日'}のセルフケア${cares.length ? `<small>${doneCount} / ${cares.length}</small>` : ''}</h2>
+    ${list}
+    ${prompt}
+    ${noteCard}
+    ${days ? `<p class="center small muted mt-l">これまでにセルフケアをした日　<b style="font-family:var(--f-en);font-size:22px;color:var(--gold-ink)">${days}</b> 日</p>` : ''}`;
+}
+
+function viewGoal() {
+  const p = state.profile;
+  const qa = PROFILE.filter(f => !['nickname', 'startDate', 'goal'].includes(f.k)).map(f => `<div class="qa">
+      <p class="qa__q">${esc(f.label)}</p>
+      <p class="qa__a ${filled(p[f.k]) ? '' : 'qa__a--empty'}">${filled(p[f.k]) ? esc(p[f.k]) : 'まだ書いていません'}</p>
+    </div>`).join('');
+  const n = dayNum(todayKey());
+  return `${head('My goal', '私の目標', '迷ったときや、少し疲れたときに読み返してみてください。')}
+    <p class="eyebrow mt-l" style="text-align:center">In 3 months</p>
+    <div class="quote ${filled(p.goal) ? '' : 'quote--empty'}">${filled(p.goal) ? esc(p.goal).replace(/\n/g, '<br>') : '「3ヶ月後になっていたい私」は、まだ書いていません。'}</div>
+    <div class="card mt-m">
+      <div class="qa"><p class="qa__q">ニックネーム</p><p class="qa__a ${filled(p.nickname) ? '' : 'qa__a--empty'}">${filled(p.nickname) ? esc(p.nickname) : 'まだ書いていません'}</p></div>
+      <div class="qa"><p class="qa__q">記録開始日</p><p class="qa__a">${isKey(p.startDate) ? fmt(p.startDate, true) : '未設定'}${n !== null && n >= 1 ? `<span class="small muted">　今日で ${n} 日目</span>` : ''}</p></div>
+      ${qa}
+    </div>
+    <div class="mt-m">
+      <a class="btn btn--primary" href="#goal/edit">目標を書き直す</a>
+      <a class="btn btn--ghost" href="#records/share/goal">LINEで送るためにコピー</a>
+    </div>`;
+}
+
+function viewGoalEdit() {
+  return `${back('goal', '私の目標へ戻る')}
+    ${head('Edit', '目標を書き直す', '思いが変わったら、いつでも書き直して大丈夫です。')}
+    <div class="card mt-m">${PROFILE.map(f => field(f, 'profile.' + f.k)).join('')}</div>
+    ${autosaveNote()}
+    <a class="btn btn--primary mt-m" href="#goal">完了</a>`;
+}
+
+function viewCare() {
+  const cares = sortedCares().filter(careHasContent);
+  const items = cares.map(c => `<a class="mycare" href="#care/${esc(c.id)}">
+      ${filled(c.no) ? `<span class="care__no">No.${esc(c.no)}</span>` : ''}
+      <span class="care__name">${esc(c.name || '（名称未入力）')}</span>
+      ${filled(c.amount) ? `<span class="care__amount">${esc(c.amount)}</span>` : ''}
+      ${filled(c.points) ? `<span class="care__points"><b>意識するポイント</b>${esc(c.points)}</span>` : ''}
+      <span class="mycare__edit">編集</span>
+    </a>`).join('');
+  return `${head('My self care', 'マイケア', '講師から届いた、あなた専用のセルフケアです。ここに登録したケアが、毎日のチェックリストになります。')}
+    <div class="mt-m">${items || `<div class="empty"><h3>まだ登録されていません</h3><p>下のボタンから、ひとつずつ登録しましょう。</p></div>`}</div>
+    <a class="btn btn--primary mt-m" href="#care/new"><span class="plus">+</span> ケアを追加する</a>
+    ${cares.length ? `<a class="btn btn--ghost" href="#records/share/cares">ケア一覧をコピー</a>` : ''}`;
+}
+
+function viewCareEdit(id) {
+  const c = state.cares.find(x => x.id === id);
+  if (!c) return viewCare();
+  const isNew = !careHasContent(c);
+  const fieldsHtml = [
+    `<div class="field"><label class="field__label" for="cno">ケア番号</label><span class="field__hint">講師から届いた番号（例：001）</span>
+      <input class="input" id="cno" type="text" inputmode="numeric" data-care="${esc(id)}" data-k="no" value="${esc(c.no)}" placeholder="001" autocomplete="off" style="max-width:160px"></div>`,
+    `<div class="field"><label class="field__label" for="cname">ケアの名称</label>
+      <input class="input" id="cname" type="text" data-care="${esc(id)}" data-k="name" value="${esc(c.name)}" placeholder="例）舌回し" autocomplete="off"></div>`,
+    `<div class="field"><label class="field__label" for="camount">回数・時間</label>
+      <input class="input" id="camount" type="text" data-care="${esc(id)}" data-k="amount" value="${esc(c.amount)}" placeholder="例）左右10回ずつ／1分" autocomplete="off"></div>`,
+    `<div class="field"><label class="field__label" for="cpoints">意識するポイント</label><span class="field__hint">講師から言われたコツや注意点</span>
+      <textarea class="textarea" id="cpoints" data-care="${esc(id)}" data-k="points" placeholder="例）首を動かさず、舌だけを大きく回す">${esc(c.points)}</textarea></div>`,
+  ].join('');
+  return `${back('care', 'マイケアへ戻る')}
+    ${head('My self care', isNew ? 'ケアを登録する' : 'ケアを編集する')}
+    <div class="card mt-m">${fieldsHtml}</div>
+    ${autosaveNote()}
+    <a class="btn btn--primary mt-m" href="#care">完了</a>
+    ${isNew ? '' : `<button class="btn btn--danger mt-l" data-act="deleteCare" data-id="${esc(id)}">このケアを削除する</button>
+      <p class="small muted center mt-s">削除しても、これまでのチェックの記録は残ります。</p>`}`;
+}
+
+function viewRecords() {
+  const consultRows = [0, 1, 2].map(i => {
+    const c = state.consult[i]; const has = anyFilled(c, CONSULT);
+    return `<a href="#records/consult/${i + 1}"><span class="list__num">${i + 1}</span>
+      <span class="list__main"><span class="list__title">第${i + 1}回 個別コンサル</span><span class="list__sub">${isKey(c.date) ? fmt(c.date, true) : '実施日 未記入'}</span></span>
+      <span class="tag ${has ? 'tag--done' : 'tag--todo'}">${has ? '記録あり' : '未記入'}</span></a>`;
+  }).join('');
+  const notes = Object.keys(state.daily).length;
+  const monthRows = [1, 2, 3].map(i => {
+    const has = anyFilled(state.monthly['m' + i], MONTHLY);
+    return `<a href="#records/monthly/${i}"><span class="list__main"><span class="list__title">${i}ヶ月目の振り返り</span><span class="list__sub">${monthRange(i)}</span></span>
+      <span class="tag ${has ? 'tag--done' : 'tag--todo'}">${has ? '記録あり' : '未記入'}</span></a>`;
+  }).join('');
+  const lb = state.meta.lastBackup;
+  return `${head('Records', '記録', 'コンサルの内容や、日々の気づきを残しておく場所です。')}
+    <h2 class="sec-title">個別コンサル<small>全3回</small></h2>
+    <div class="list">${consultRows}</div>
+    <h2 class="sec-title">振り返り</h2>
+    <div class="list">
+      <a href="#records/daily"><span class="list__main"><span class="list__title">日々のノート</span><span class="list__sub">お顔の変化・気づき・嬉しかったこと</span></span><span class="tag ${notes ? 'tag--done' : 'tag--todo'}">${notes}件</span></a>
+      ${monthRows}
+      <a href="#records/final"><span class="list__main"><span class="list__title">3ヶ月間の最終振り返り</span><span class="list__sub">90日を歩んだ、ご自分へ</span></span><span class="tag ${anyFilled(state.final, FINAL) ? 'tag--done' : 'tag--todo'}">${anyFilled(state.final, FINAL) ? '記録あり' : '未記入'}</span></a>
+    </div>
+    <h2 class="sec-title">セルフケアの記録</h2>
+    <div class="list">
+      <a href="#records/history"><span class="list__main"><span class="list__title">ケアのカレンダー</span><span class="list__sub">セルフケアをした日　${doneDays().length}日</span></span><span class="list__chev">›</span></a>
+    </div>
+    <h2 class="sec-title">送る・残す</h2>
+    <div class="list">
+      <a href="#records/share"><span class="list__main"><span class="list__title">LINEで送る文章をコピー</span><span class="list__sub">目標やコンサル記録を、読みやすくまとめます</span></span><span class="list__chev">›</span></a>
+      <a href="#records/backup"><span class="list__main"><span class="list__title">バックアップと復元</span><span class="list__sub">最後の保存：${lb ? fmt(keyOf(new Date(lb)), true) : 'まだありません'}</span></span><span class="list__chev">›</span></a>
+      <a href="#records/about"><span class="list__main"><span class="list__title">このノートについて</span><span class="list__sub">記録の保存場所・ホーム画面への追加</span></span><span class="list__chev">›</span></a>
+    </div>`;
+}
+
+function viewConsult(i) {
+  i = Math.min(Math.max(parseInt(i, 10) || 1, 1), 3);
+  return `${back('records', '記録へ戻る')}
+    ${head(`Consultation ${i}`, `第${i}回 個別コンサル`, '講師からのアドバイスを、忘れないうちに書き留めておきましょう。')}
+    <div class="card mt-m">${CONSULT.map(f => field(f, `consult.${i - 1}.${f.k}`)).join('')}</div>
+    ${autosaveNote()}
+    <a class="btn btn--primary mt-m" href="#records">完了</a>
+    <a class="btn btn--ghost" href="#records/share/c${i}">LINEで送るためにコピー</a>`;
+}
+
+let dailyOrder = 'desc';
+function viewDailyList() {
+  const keys = Object.keys(state.daily).filter(k => anyFilled(state.daily[k], DAILY)).sort();
+  if (dailyOrder === 'desc') keys.reverse();
+  const tk = todayKey();
+  const items = keys.map(k => {
+    const d = state.daily[k];
+    return `<a class="card note-card" href="#records/daily/${k}">
+      <p class="date">${fmt(k, true)}</p>
+      <dl>${DAILY.filter(f => filled(d[f.k])).map(f => `<dt>${esc(f.label)}</dt><dd>${esc(d[f.k])}</dd>`).join('')}</dl>
+    </a>`;
+  }).join('');
+  return `${back('records', '記録へ戻る')}
+    ${head('Daily note', '日々のノート', 'お顔の変化、気づき、嬉しかったこと。ひとことだけでも大丈夫です。')}
+    <a class="btn btn--primary mt-m" href="#records/daily/${tk}">${state.daily[tk] ? '今日のノートを開く' : '<span class="plus">+</span> 今日のノートを書く'}</a>
+    ${keys.length ? `<div class="mt-l" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <span class="small muted">${keys.length}件の記録</span>
+        <div class="seg" role="group" aria-label="並び順"><button data-act="order" data-o="desc" aria-pressed="${dailyOrder === 'desc'}">新しい順</button><button data-act="order" data-o="asc" aria-pressed="${dailyOrder === 'asc'}">古い順</button></div>
+      </div><div class="mt-s">${items}</div>`
+      : `<div class="empty mt-l"><h3>まだノートはありません</h3><p>最初のひとことを書いてみましょう。</p></div>`}`;
+}
+
+function viewDailyEdit(k) {
+  const tk = todayKey();
+  if (!isKey(k) || k > tk) k = tk;
+  const done = state.log[k] || {};
+  const doneItems = Object.values(done);
+  return `${back('records/daily', '日々のノートへ戻る')}
+    ${head('Daily note', fmt(k, true))}
+    <div class="field mt-s"><label class="field__label" for="pickdate" style="font-size:15px;font-family:var(--f-body);font-weight:500;color:var(--ink-soft)">別の日のノートを開く</label>
+      <input class="input" id="pickdate" type="date" value="${k}" max="${tk}" data-act-change="pickDaily" style="max-width:240px"></div>
+    ${doneItems.length ? `<div class="card card--mint mt-m"><p class="small" style="font-weight:700;color:var(--mint-deeper)">この日にできたセルフケア</p>
+      <ul class="done-list">${doneItems.map(v => `<li><span class="no">${esc(v.no || '')}</span><span>${esc(v.name || '')}</span></li>`).join('')}</ul></div>` : ''}
+    <div class="card mt-m">${DAILY.map(f => field(f, `daily.${k}.${f.k}`)).join('')}</div>
+    ${autosaveNote()}
+    <a class="btn btn--primary mt-m" href="#records/daily">完了</a>`;
+}
+
+function viewMonthly(i) {
+  i = Math.min(Math.max(parseInt(i, 10) || 1, 1), 3);
+  const fields = MONTHLY.map(f => (i === 3 && f.k === 'next') ? {...f, label: MONTHLY3_NEXT} : f);
+  return `${back('records', '記録へ戻る')}
+    ${head(`Month ${i}`, `${i}ヶ月目の振り返り`, monthRange(i) ? `対象の期間：${monthRange(i)}` : '')}
+    <div class="stats mt-m">
+      <div class="stat"><b>${daysInRange(i)}</b><span>この期間にケアをした日</span></div>
+      <div class="stat"><b>${(() => { const s = state.profile.startDate; if (!isKey(s)) return 0; const a = addDays(s, (i - 1) * 30), b = addDays(s, i * 30 - 1); return Object.keys(state.daily).filter(k => k >= a && k <= b).length; })()}</b><span>書いたノート</span></div>
+    </div>
+    <div class="card mt-m">${fields.map(f => field(f, `monthly.m${i}.${f.k}`)).join('')}</div>
+    ${autosaveNote()}
+    <a class="btn btn--primary mt-m" href="#records">完了</a>
+    <a class="btn btn--ghost" href="#records/share/m${i}">LINEで送るためにコピー</a>`;
+}
+
+function viewFinal() {
+  const p = state.profile;
+  return `${back('records', '記録へ戻る')}
+    ${head('Final reflection', '3ヶ月間の最終振り返り', '90日間、本当におつかれさまでした。始めたころのご自分と、いまのご自分を比べてみましょう。')}
+    <div class="card card--cream mt-m">
+      <p class="eyebrow">3 months ago</p>
+      <h3 class="mt-s">3ヶ月前のあなた</h3>
+      <div class="qa"><p class="qa__q">お顔のお悩み</p><p class="qa__a ${filled(p.concerns) ? '' : 'qa__a--empty'}">${filled(p.concerns) ? esc(p.concerns) : 'まだ書いていません'}</p></div>
+      <div class="qa"><p class="qa__q">なっていたい私</p><p class="qa__a ${filled(p.goal) ? '' : 'qa__a--empty'}">${filled(p.goal) ? esc(p.goal) : 'まだ書いていません'}</p></div>
+    </div>
+    <div class="stats mt-m">
+      <div class="stat"><b>${doneDays().length}</b><span>ケアをした日</span></div>
+      <div class="stat"><b>${doneTotal()}</b><span>できたケアの合計</span></div>
+    </div>
+    <div class="card mt-m">${FINAL.map(f => field(f, `final.${f.k}`)).join('')}</div>
+    ${autosaveNote()}
+    <a class="btn btn--primary mt-m" href="#records">完了</a>
+    <a class="btn btn--ghost" href="#records/share/final">LINEで送るためにコピー</a>`;
+}
+
+let calMonth = null, calSel = null;
+function viewHistory() {
+  const tk = todayKey();
+  if (!calMonth) calMonth = tk.slice(0, 7);
+  if (!calSel) calSel = tk;
+  const [y, m] = calMonth.split('-').map(Number);
+  const first = new Date(y, m - 1, 1), daysIn = new Date(y, m, 0).getDate();
+  let cells = WD.split('').map((w, i) => `<span class="cal__wd" ${i === 0 ? 'style="color:#a0685d"' : ''}>${w}</span>`).join('');
+  for (let i = 0; i < first.getDay(); i++) cells += '<span></span>';
+  for (let d = 1; d <= daysIn; d++) {
+    const k = `${y}-${pad(m)}-${pad(d)}`;
+    const has = Object.keys(state.log[k] || {}).length > 0;
+    const cls = ['cal__d', k === tk && 'is-today', k === calSel && 'is-sel', k > tk && 'is-future', k === state.profile.startDate && 'is-start'].filter(Boolean).join(' ');
+    cells += `<button class="${cls}" data-act="calSel" data-k="${k}" ${k > tk ? 'disabled' : ''} aria-label="${fmt(k)}${has ? '、ケアの記録あり' : ''}">${d}<span class="cal__marks">${has ? '<span class="cal__dot"></span>' : ''}${state.daily[k] ? '<span class="cal__note"></span>' : ''}</span></button>`;
+  }
+  const isCurMonth = calMonth >= tk.slice(0, 7);
+  const sel = state.log[calSel] || {};
+  const selItems = Object.values(sel);
+  return `${back('records', '記録へ戻る')}
+    ${head('Calendar', 'ケアのカレンダー', 'セルフケアをした日に、金色の印がつきます。')}
+    <div class="stats mt-m">
+      <div class="stat"><b>${doneDays().length}</b><span>ケアをした日</span></div>
+      <div class="stat"><b>${doneTotal()}</b><span>できたケアの合計</span></div>
+    </div>
+    <div class="card mt-m">
+      <div class="cal-head">
+        <button data-act="calMove" data-d="-1" aria-label="前の月">‹</button>
+        <h3>${y}年 ${m}月</h3>
+        <button data-act="calMove" data-d="1" aria-label="次の月" ${isCurMonth ? 'disabled' : ''}>›</button>
+      </div>
+      <div class="cal">${cells}</div>
+      <div class="legend"><span><i class="cal__dot" style="margin:0"></i>ケアをした日</span><span><i class="cal__note"></i>ノートを書いた日</span></div>
+    </div>
+    <div class="card mt-m">
+      <h3>${fmt(calSel, true)}</h3>
+      ${selItems.length ? `<ul class="done-list">${selItems.map(v => `<li><span class="no">${esc(v.no || '')}</span><span>${esc(v.name || '')}</span></li>`).join('')}</ul>` : `<p>この日のケアの記録はありません。</p>`}
+      <a class="btn btn--ghost btn--sm mt-s" href="#today/${calSel}">この日のチェックを開く</a>
+      ${state.daily[calSel] ? `<a class="btn btn--ghost btn--sm mt-s" href="#records/daily/${calSel}">この日のノートを見る</a>` : ''}
+    </div>`;
+}
+
+/* ---------- text builders for copy ---------- */
+const tv = s => filled(s) ? String(s).trim() : '（未記入）';
+const block = (label, val) => `◆ ${label}\n${tv(val)}`;
+function textGoal() {
+  const p = state.profile;
+  return ['■ 私の目標', `ニックネーム：${tv(p.nickname)}`, `記録開始日：${isKey(p.startDate) ? fmt(p.startDate, true) : '（未記入）'}`, '',
+    ...PROFILE.filter(f => !['nickname', 'startDate'].includes(f.k)).map(f => block(f.label, p[f.k]) + '\n')].join('\n').trim();
+}
+function textConsult(i) {
+  const c = state.consult[i - 1] || {};
+  return [`■ 第${i}回 個別コンサル記録`, `実施日：${isKey(c.date) ? fmt(c.date, true) : '（未記入）'}`, '',
+    ...CONSULT.filter(f => f.k !== 'date').map(f => block(f.label, c[f.k]) + '\n')].join('\n').trim();
+}
+function textMonthly(i) {
+  const m = state.monthly['m' + i] || {};
+  return [`■ ${i}ヶ月目の振り返り`, monthRange(i) ? `期間：${monthRange(i)}` : '', `ケアをした日：${daysInRange(i)}日`, '',
+    ...MONTHLY.map(f => block(i === 3 && f.k === 'next' ? MONTHLY3_NEXT : f.label, m[f.k]) + '\n')].filter((l, idx) => l !== '' || idx > 2).join('\n').trim();
+}
+function textFinal() {
+  return ['■ 3ヶ月間の最終振り返り', `ケアをした日：${doneDays().length}日／できたケアの合計：${doneTotal()}`, '',
+    ...FINAL.map(f => block(f.label, state.final[f.k]) + '\n')].join('\n').trim();
+}
+function textCares() {
+  const cs = sortedCares().filter(careHasContent);
+  if (!cs.length) return '■ マイケア\n（まだ登録されていません）';
+  return ['■ マイケア', ...cs.map(c => `\n${filled(c.no) ? c.no + '　' : ''}${tv(c.name)}\n・回数・時間：${tv(c.amount)}\n・意識するポイント：${tv(c.points)}`)].join('\n');
+}
+function textDaily() {
+  const keys = Object.keys(state.daily).filter(k => anyFilled(state.daily[k], DAILY)).sort();
+  if (!keys.length) return '■ 日々のノート\n（まだありません）';
+  return ['■ 日々のノート', ...keys.map(k => `\n【${fmt(k, true)}】\n` + DAILY.filter(f => filled(state.daily[k][f.k])).map(f => `・${f.label}：${state.daily[k][f.k].trim()}`).join('\n'))].join('\n');
+}
+const SHARE = [
+  {id:'goal', label:'私の目標', t:textGoal},
+  {id:'c1', label:'第1回 コンサル', t:() => textConsult(1)},
+  {id:'c2', label:'第2回 コンサル', t:() => textConsult(2)},
+  {id:'c3', label:'第3回 コンサル', t:() => textConsult(3)},
+  {id:'m1', label:'1ヶ月目の振り返り', t:() => textMonthly(1)},
+  {id:'m2', label:'2ヶ月目の振り返り', t:() => textMonthly(2)},
+  {id:'m3', label:'3ヶ月目の振り返り', t:() => textMonthly(3)},
+  {id:'final', label:'最終振り返り', t:textFinal},
+  {id:'cares', label:'マイケア一覧', t:textCares},
+  {id:'daily', label:'日々のノート', t:textDaily},
+  {id:'all', label:'目標・コンサル・振り返りをまとめて', t:() => [textGoal(), textConsult(1), textConsult(2), textConsult(3), textMonthly(1), textMonthly(2), textMonthly(3), textFinal()].join('\n\n――――――――――\n\n'), wide:true},
+];
+function shareText(id) {
+  const s = SHARE.find(x => x.id === id) || SHARE[0];
+  const who = filled(state.profile.nickname) ? `（${state.profile.nickname.trim()}）` : '';
+  return `【Refra美 90日ビューティーノート】${who}\n\n${s.t()}`;
+}
+
+function viewShare(id) {
+  const cur = SHARE.find(x => x.id === id) ? id : 'goal';
+  const text = shareText(cur);
+  return `${back('records', '記録へ戻る')}
+    ${head('Send to LINE', 'LINEで送る文章をコピー', '送りたい内容を選んでコピーし、公式LINEの個別トークに貼り付けて送信してください。')}
+    <div class="pick mt-m" role="group" aria-label="コピーする内容">
+      ${SHARE.map(s => `<button data-act="pickShare" data-id="${s.id}" aria-pressed="${s.id === cur}" class="${s.wide ? 'wide' : ''}">${esc(s.label)}</button>`).join('')}
+    </div>
+    <p class="small muted mt-m">送る内容の確認（${text.length}文字）</p>
+    <textarea class="textarea preview" id="shareText" readonly aria-label="コピーする文章">${esc(text)}</textarea>
+    ${text.length > 4500 ? `<p class="small mt-s" style="color:var(--danger)">文章が長いため、LINEで一度に送れない場合があります。その場合は項目ごとに分けて送ってください。</p>` : ''}
+    <button class="btn btn--primary mt-m" data-act="copyShare">この文章をコピーする</button>
+    <div class="card card--cream mt-m">
+      <p style="font-weight:700;font-size:16px;color:var(--ink)">コピーしたあとは</p>
+      <ol class="steps-box mt-s">
+        <li>LINEアプリを開きます</li>
+        <li>Refra美公式LINEのトークを開きます</li>
+        <li>入力欄を長押しして「ペースト」を選び、送信します</li>
+      </ol>
+      ${LINE_URL ? `<a class="btn btn--gold mt-s" href="${esc(LINE_URL)}" target="_blank" rel="noopener">公式LINEを開く</a>` : ''}
+    </div>`;
+}
+
+function viewBackup() {
+  const lb = state.meta.lastBackup;
+  const canShareFile = (() => { try { return !!(navigator.canShare && navigator.canShare({files: [new File(['{}'], 'a.json', {type: 'application/json'})]})); } catch (e) { return false; } })();
+  return `${back(state.onboarded ? 'records' : 'welcome', state.onboarded ? '記録へ戻る' : '最初の画面へ戻る')}
+    ${head('Backup', 'バックアップと復元', '記録はこのスマホのブラウザの中に保存されています。機種変更やブラウザのデータ削除に備えて、月に1回ほどバックアップを保存しておくと安心です。')}
+    ${lineBanner()}
+    <h2 class="sec-title">バックアップを保存</h2>
+    <div class="card">
+      <p style="color:var(--ink)">最後に保存した日：<b>${lb ? fmt(keyOf(new Date(lb)), true) : 'まだありません'}</b></p>
+      <button class="btn btn--primary mt-m" data-act="backupDownload">バックアップファイルを保存</button>
+      ${canShareFile ? `<button class="btn btn--ghost" data-act="backupShare">共有メニューから保存・送信</button>` : ''}
+      <p class="small muted mt-s">保存したファイル（refrabi-note-日付.json）は、「ファイル」アプリやダウンロードフォルダに入ります。</p>
+      <details class="more"><summary>ファイルの保存がうまくいかない場合</summary>
+        <p class="small muted">バックアップを文字としてコピーし、LINEの「Keepメモ」などに貼り付けて保管することもできます。</p>
+        <button class="btn btn--ghost mt-s" data-act="backupCopy">バックアップの文字をコピー</button>
+      </details>
+    </div>
+    <h2 class="sec-title">バックアップから復元</h2>
+    <div class="card">
+      <p>保存しておいたバックアップファイルを選ぶと、記録が戻ります。<br><span class="small muted">※ いまこのスマホにある記録は、バックアップの内容に置き換わります。</span></p>
+      <label class="btn btn--ghost mt-m" style="cursor:pointer">バックアップファイルを選ぶ<input type="file" id="restoreFile" accept=".json,application/json,text/plain" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"></label>
+      <details class="more"><summary>文字から復元する</summary>
+        <p class="small muted">コピーして保管しておいたバックアップの文字を、下に貼り付けてください。</p>
+        <textarea class="textarea" id="restoreText" placeholder="ここに貼り付け" style="min-height:100px"></textarea>
+        <button class="btn btn--ghost mt-s" data-act="restoreText">この文字から復元する</button>
+      </details>
+    </div>
+    ${state.onboarded ? `<h2 class="sec-title">記録の削除</h2>
+    <div class="card"><p class="small muted">スマホを手放すときなどに、このスマホの中の記録をすべて消すことができます。元には戻せません。</p>
+      <button class="btn btn--danger mt-m" data-act="wipe">このスマホの記録をすべて削除</button></div>` : ''}`;
+}
+
+function viewAbout() {
+  return `${back('records', '記録へ戻る')}
+    ${head('About', 'このノートについて')}
+    <div class="card mt-m prose">
+      <h3 style="margin-top:0">記録の保存場所</h3>
+      <p>このノートに書いた内容は、お使いのスマホのブラウザの中だけに保存されます。インターネット上のサーバーには送信されず、講師やほかの方が見ることはありません。アクセス解析なども行っていません。</p>
+      <p>講師に見てほしい内容は「LINEで送る文章をコピー」から、ご自身で公式LINEへ送ってください。</p>
+      <h3>気をつけていただきたいこと</h3>
+      <p>ブラウザの履歴やWebサイトのデータを削除すると、記録も消えてしまいます。また、別のスマホや別のブラウザでは記録は見られません。月に1回ほど<a href="#records/backup">バックアップ</a>をおすすめします。</p>
+      <h3>ホーム画面に追加すると便利です</h3>
+      <p><b>iPhone（Safari）</b><br>画面下の共有ボタン（□に↑）→「ホーム画面に追加」</p>
+      <p><b>Android（Chrome）</b><br>右上の「︙」→「ホーム画面に追加」</p>
+      <p>アプリのように、ワンタップでノートを開けるようになります。</p>
+    </div>
+    ${lineBanner()}
+    <p class="center small muted mt-l">Refra美 90日ビューティーノート</p>`;
+}
+
+/* =====================================================================
+ * ROUTER
+ * ===================================================================== */
+let lastCareEditing = null;
+function render() {
+  const raw = decodeURIComponent(location.hash.replace(/^#/, ''));
+  let parts = raw.split('/').filter(Boolean);
+  if (!state.onboarded && !['welcome', 'setup'].includes(parts[0]) && !(parts[0] === 'records' && parts[1] === 'backup')) parts = ['welcome'];
+  if (!parts.length) parts = ['today'];
+
+  // 空のまま離れたケアは片付ける
+  if (lastCareEditing && !(parts[0] === 'care' && parts[1] === lastCareEditing)) {
+    const before = state.cares.length;
+    state.cares = state.cares.filter(c => c.id !== lastCareEditing || careHasContent(c));
+    if (state.cares.length !== before) persist();
+    lastCareEditing = null;
+  }
+  if (parts[0] === 'care' && parts[1] === 'new') {
+    const c = {id: uid(), no: nextNo(), name: '', amount: '', points: ''};
+    state.cares.push(c);
+    location.replace('#care/' + c.id);
+    return;
+  }
+
+  let html, tab = parts[0];
+  switch (parts[0]) {
+    case 'welcome': html = viewWelcome(); break;
+    case 'setup': html = viewSetup(parts[1] || '1'); break;
+    case 'goal': html = parts[1] === 'edit' ? viewGoalEdit() : viewGoal(); break;
+    case 'care':
+      if (parts[1]) { lastCareEditing = parts[1]; html = viewCareEdit(parts[1]); }
+      else html = viewCare();
+      break;
+    case 'records':
+      switch (parts[1]) {
+        case 'consult': html = viewConsult(parts[2]); break;
+        case 'daily': html = parts[2] ? viewDailyEdit(parts[2]) : viewDailyList(); break;
+        case 'monthly': html = viewMonthly(parts[2]); break;
+        case 'final': html = viewFinal(); break;
+        case 'history': html = viewHistory(); break;
+        case 'share': html = viewShare(parts[2]); break;
+        case 'backup': html = viewBackup(); break;
+        case 'about': html = viewAbout(); break;
+        default: html = viewRecords();
+      }
+      break;
+    default: tab = 'today'; html = viewToday(parts[0] === 'today' ? parts[1] : null);
+  }
+  document.body.classList.toggle('no-nav', ['welcome', 'setup'].includes(parts[0]) || !state.onboarded);
+  document.querySelectorAll('.nav a').forEach(a => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  const app = $('#app');
+  app.innerHTML = html;
+  app.querySelectorAll('textarea.textarea').forEach(autosize);
+  render.route = parts.join('/');
+}
+function navigate() { if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; persist(); } render(); scrollTo(0, 0); }
+function rerender() { const y = scrollY; render(); scrollTo(0, y); }
+addEventListener('hashchange', navigate);
+
+function autosize(t) { if (t.classList.contains('preview')) return; t.style.height = 'auto'; t.style.height = Math.max(t.scrollHeight + 3, 120) + 'px'; }
+
+/* ---------- input binding (auto save) ---------- */
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.matches('textarea.textarea')) autosize(t);
+  if (t.dataset.bind) { setPath(t.dataset.bind, t.value); saveSoon(); }
+  else if (t.dataset.care) {
+    const c = state.cares.find(x => x.id === t.dataset.care);
+    if (c) { c[t.dataset.k] = t.value; saveSoon(); }
+  }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.care && t.dataset.k === 'no' && /^\d{1,2}$/.test(t.value.trim())) {
+    t.value = pad3(t.value.trim());
+    const c = state.cares.find(x => x.id === t.dataset.care); if (c) { c.no = t.value; saveSoon(); }
+  }
+  if (t.dataset.actChange === 'pickDaily' && isKey(t.value)) location.hash = 'records/daily/' + t.value;
+  if (t.id === 'restoreFile' && t.files && t.files[0]) {
+    const r = new FileReader();
+    r.onload = () => restoreFrom(String(r.result));
+    r.readAsText(t.files[0]);
+    t.value = '';
+  }
+});
+// 入力中は下部メニューを隠して画面を広く使う
+document.addEventListener('focusin', e => { if (e.target.matches('input:not([type=file]),textarea')) document.body.classList.add('typing'); });
+document.addEventListener('focusout', () => setTimeout(() => { if (!document.activeElement || !document.activeElement.matches('input,textarea')) document.body.classList.remove('typing'); }, 80));
+
+/* ---------- actions ---------- */
+const actions = {
+  toggle(el) {
+    const {id, date} = el.dataset;
+    const c = state.cares.find(x => x.id === id); if (!c) return;
+    const day = state.log[date] || (state.log[date] = {});
+    if (day[id]) delete day[id];
+    else day[id] = {no: c.no, name: c.name, t: Date.now()};
+    if (!Object.keys(day).length) delete state.log[date];
+    saveNow(day[id] ? '記録しました' : null);
+    rerender();
+  },
+  day(el) { const to = el.dataset.to; location.hash = to >= todayKey() ? 'today' : 'today/' + to; },
+  chip(el) {
+    const t = document.getElementById(el.dataset.target); if (!t) return;
+    t.value = t.value.trim() ? t.value.replace(/\s+$/, '') + '、' + el.dataset.text : el.dataset.text;
+    t.dispatchEvent(new Event('input', {bubbles: true}));
+  },
+  async deleteCare(el) {
+    const c = state.cares.find(x => x.id === el.dataset.id); if (!c) return;
+    if (!await ask({title: `「${esc(c.name || 'このケア')}」を削除しますか？`, body: 'これまでのチェックの記録は残ります。', ok: '削除する', danger: true})) return;
+    state.cares = state.cares.filter(x => x.id !== c.id); lastCareEditing = null;
+    saveNow('削除しました'); location.hash = 'care';
+  },
+  order(el) { dailyOrder = el.dataset.o; rerender(); },
+  calSel(el) { calSel = el.dataset.k; rerender(); },
+  calMove(el) {
+    const [y, m] = calMonth.split('-').map(Number); const d = new Date(y, m - 1 + Number(el.dataset.d), 1);
+    calMonth = `${d.getFullYear()}-${pad(d.getMonth() + 1)}`; rerender();
+  },
+  pickShare(el) { location.replace('#records/share/' + el.dataset.id); },
+  async copyShare() {
+    const t = $('#shareText').value;
+    if (await copyText(t)) ask({title: 'コピーしました', body: 'LINEアプリを開き、Refra美公式LINEのトークの入力欄を長押しして「ペースト」してから送信してください。', ok: 'わかりました', cancel: null});
+    else { const ta = $('#shareText'); ta.focus(); ta.select(); ask({title: '自動でコピーできませんでした', body: '確認欄の文章を長押しして「すべてを選択」→「コピー」を選んでください。', ok: 'わかりました', cancel: null}); }
+  },
+  backupDownload() {
+    const blob = new Blob([backupJSON()], {type: 'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = backupName();
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    markBackup();
+  },
+  async backupShare() {
+    try {
+      const file = new File([backupJSON()], backupName(), {type: 'application/json'});
+      await navigator.share({files: [file], title: 'Refra美ノート バックアップ'});
+      markBackup();
+    } catch (e) { /* キャンセル時は何もしない */ }
+  },
+  async backupCopy() {
+    if (await copyText(backupJSON())) { markBackup(); ask({title: 'コピーしました', body: 'LINEの「Keepメモ」やメモアプリなどに貼り付けて、大切に保管してください。', ok: 'わかりました', cancel: null}); }
+    else ask({title: 'コピーできませんでした', body: 'お手数ですが「バックアップファイルを保存」をお試しください。', ok: '閉じる', cancel: null});
+  },
+  restoreText() { const v = $('#restoreText').value.trim(); if (v) restoreFrom(v); },
+  async wipe() {
+    if (!await ask({title: 'すべての記録を削除しますか？', body: '目標、マイケア、チェック、コンサル記録、振り返りがすべて消え、元に戻せません。', ok: '削除する', danger: true})) return;
+    if (!await ask({title: '本当に削除してよろしいですか？', body: '心配な場合は、先にバックアップを保存してください。', ok: 'すべて削除する', danger: true})) return;
+    localStorage.removeItem(STORE_KEY); state = blank(); location.hash = 'welcome'; navigate();
+  },
+  openExternal() {
+    const u = new URL(location.href); u.hash = ''; u.searchParams.set('openExternalBrowser', '1');
+    location.href = u.toString();
+  },
+};
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]');
+  if (el && actions[el.dataset.act]) { e.preventDefault(); actions[el.dataset.act](el); }
+});
+
+/* ---------- copy / backup helpers ---------- */
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; }
+  catch (e) {
+    const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+    document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, t.length);
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {}
+    ta.remove(); return ok;
+  }
+}
+const backupName = () => `refrabi-note-${todayKey()}.json`;
+function backupJSON() { return JSON.stringify({app: 'refrabi-beauty-note', version: 1, exportedAt: new Date().toISOString(), data: state}); }
+function markBackup() { state.meta.lastBackup = new Date().toISOString(); saveNow('バックアップを保存しました'); if (render.route === 'records/backup') rerender(); }
+async function restoreFrom(text) {
+  let obj;
+  try { obj = JSON.parse(text.trim()); } catch (e) { obj = null; }
+  const data = obj && obj.app === 'refrabi-beauty-note' && isObj(obj.data) ? obj.data : (obj && isObj(obj.profile) ? obj : null);
+  if (!data) { ask({title: '読み込めませんでした', body: 'Refra美ノートのバックアップではないようです。ファイルや文字をご確認ください。', ok: '閉じる', cancel: null}); return; }
+  const when = obj.exportedAt ? fmt(keyOf(new Date(obj.exportedAt)), true) : '';
+  if (!await ask({title: 'この記録に置き換えますか？', body: `${when ? when + 'に保存したバックアップです。<br>' : ''}いまこのスマホにある記録は、バックアップの内容に置き換わります。`, ok: '復元する'})) return;
+  state = normalize(data); state.onboarded = true;
+  saveNow('記録を復元しました');
+  location.hash = 'today';
+}
+
+/* ---------- modal ---------- */
+function ask({title, body = '', ok = 'OK', cancel = 'キャンセル', danger = false}) {
+  return new Promise(res => {
+    const prev = document.activeElement;
+    const m = document.createElement('div'); m.className = 'modal';
+    m.innerHTML = `<div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="mt"><h2 id="mt">${title}</h2>${body ? `<p>${body}</p>` : ''}
+      <div class="modal__btns"><button class="btn ${danger ? 'btn--danger' : 'btn--primary'}" data-r="1">${ok}</button>${cancel ? `<button class="btn btn--ghost" data-r="0">${cancel}</button>` : ''}</div></div>`;
+    const close = v => { m.remove(); document.removeEventListener('keydown', onKey); if (prev && prev.focus) prev.focus({preventScroll: true}); res(v); };
+    const onKey = e => { if (e.key === 'Escape') close(false); };
+    m.addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) close(b.dataset.r === '1'); else if (e.target === m) close(false); });
+    document.addEventListener('keydown', onKey);
+    document.body.appendChild(m); m.querySelector('[data-r]').focus();
+  });
+}
+
+/* ---------- day change ---------- */
+let shownDay = todayKey();
+function checkDayChange() {
+  const tk = todayKey();
+  if (tk !== shownDay) { shownDay = tk; if (render.route === 'today' || !render.route) rerender(); }
+}
+setInterval(checkDayChange, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkDayChange(); });
+addEventListener('pageshow', checkDayChange);
+
+/* ---------- start ---------- */
+if (!storageOK) setTimeout(() => ask({title: '記録を保存できない状態です', body: 'プライベートブラウズ（シークレットモード）では記録が保存されません。通常のSafariやChromeで開いてください。', ok: '閉じる', cancel: null}), 400);
+render();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
